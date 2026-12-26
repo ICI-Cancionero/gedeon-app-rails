@@ -21,7 +21,6 @@
     "watch": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --public-path=/assets --watch=forever",
     "build:css": "./node_modules/.bin/tailwindcss -c tailwindcss.config.js -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/tailwind.css",
     "build:css:watch": "./node_modules/.bin/tailwindcss -c tailwindcss.config.js -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/tailwind.css --watch --poll",
-    "postinstall": "cd vendor/charter && npm install",
     "heroku-postbuild": "yarn build"
   }
 }

@@ -1,9 +1,8 @@
 CarrierWave.configure do |config|
-  # Use file storage only in test environment to speed up tests
-  if Rails.env.test?
+  if Rails.env.test? || (Rails.env.development? && ENV['S3_BUCKET_NAME'].blank?)
     config.storage = :file
     # Disable processing in tests for faster runs
-    config.enable_processing = false
+    config.enable_processing = false if Rails.env.test?
   else
     # Production/staging: use AWS S3
     config.storage    = :aws

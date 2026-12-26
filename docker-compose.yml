@@ -5,12 +5,12 @@ services:
       POSTGRES_DB: holymusic_app_rails_development
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-    ports:
-      - "5432:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
   web:
+    volumes:
+      - uploads:/holymusic-app-rails/public/uploads
     image: gedeon-app-rails:web
     platform: linux/amd64
     build:
@@ -19,14 +19,17 @@ services:
     pull_policy: never
     command: bundle exec rails s -p 3000 -b '0.0.0.0'
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - db
     environment:
       POSTGRES_HOST: db
+      TLD_LENGTH: "${TLD_LENGTH:-0}"
+      LOCAL_ADMIN_SUBDOMAIN: "${LOCAL_ADMIN_SUBDOMAIN:-ici-santiago}"
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
       DATABASE_URL: postgres://postgres:password@db/holymusic_app_rails_development
 
 volumes:
   postgres-data:
+  uploads:

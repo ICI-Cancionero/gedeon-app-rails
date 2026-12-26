@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -24,7 +24,6 @@ jobs:
 
       - name: Install gems for linting
         run: |
-          gem install herb
           gem install bundler
           bundle install --jobs 4 --retry 3
 
@@ -34,13 +33,13 @@ jobs:
           node-version-file: '.nvmrc'
 
       - name: Run Herb lint
-        run: herb lint
+        run: npx --yes @herb-tools/linter@0.9.2
 
       - name: Run RuboCop
         run: bundle exec rubocop
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     services:
       postgres:

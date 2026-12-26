@@ -1,6 +1,6 @@
 FROM node:22.17.0-bookworm-slim AS frontend
 WORKDIR /frontend
-COPY package.json yarn.lock ./
+COPY package.json yarn.lock .puppeteerrc.cjs ./
 COPY vendor/charter ./vendor/charter
 RUN yarn install --frozen-lockfile
 COPY tailwindcss.config.js ./

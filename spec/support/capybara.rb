@@ -31,7 +31,7 @@ Capybara.default_max_wait_time = 5
 # Capybara 3.40 resets Chrome storage with a wildcard origin that Chrome 158
 # rejects. Discard the browser profile before Capybara resets the session.
 RSpec.configure do |config|
-  config.prepend_after(:each, js: true) do
+  config.prepend_after(:each, :js) do
     Capybara.current_session.driver.quit if Capybara.current_driver == :headless_chrome
   end
 end

@@ -3,6 +3,15 @@ Rails.application.routes.draw do
   mount Rswag::Ui::Engine => '/api-docs'
   mount Rswag::Api::Engine => '/api-docs'
 
+  # Start the session on the tenant host so the CSRF cookie stays on that host.
+  if Rails.env.development? && ENV['LOCAL_ADMIN_SUBDOMAIN'].present?
+    constraints(->(request) { %w[localhost 127.0.0.1].include?(request.host) }) do
+      get 'admin/login', to: redirect(status: 302) { |_params, request|
+        "http://#{ENV.fetch('LOCAL_ADMIN_SUBDOMAIN')}.localhost:#{request.port}/admin/login"
+      }
+    end
+  end
+
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
 

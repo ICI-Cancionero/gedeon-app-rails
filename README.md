@@ -35,6 +35,18 @@ Things you may want to cover:
   docker compose up
   ```
 
+Open [HolyMusic](http://localhost:3000/app) or [Admin](http://localhost:3000/admin).
+The development seed creates `admin@example.com` with password `password`.
+Run `db:seed` only once on a fresh database.
+
+Compose defaults to `ici-santiago.localhost` for admin sessions. No `.env` is required.
+To use another existing account, set `LOCAL_ADMIN_SUBDOMAIN` in a local `.env` and
+run `docker compose up -d`. Keep `TLD_LENGTH=0` for `*.localhost`.
+
+Rebuild with `docker compose up -d --build` after code or asset changes.
+Uploads persist in the `uploads` volume. PostgreSQL is internal to Compose.
+Use `docker compose exec db psql -U postgres -d holymusic_app_rails_development` to connect.
+
 * How to run the test suite
 
 * Services (job queues, cache servers, search engines, etc.)

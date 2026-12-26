@@ -1,6 +1,6 @@
 Rails.application.configure do
   # Docker uses account.localhost, where localhost is the entire base domain.
-  config.action_dispatch.tld_length = Integer(ENV.fetch("TLD_LENGTH", "1"))
+  config.action_dispatch.tld_length = Integer(ENV.fetch('TLD_LENGTH', '1'))
 
   # Settings specified here will take precedence over those in config/application.rb.
 
